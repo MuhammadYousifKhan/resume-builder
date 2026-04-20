@@ -1,120 +1,95 @@
-import { BookUserIcon } from "lucide-react";
 import Title from "./Title";
+import { MessageSquareQuote } from "lucide-react";
 
 const Testimonials = () => {
   const cardsData = [
     {
-      image:
-        "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200",
-      name: "Briar Martin",
-      handle: "@neilstellar",
+      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      name: "Michael Chen",
+      role: "Software Engineer at Google",
+      text: "The AI suggestions completely transformed how I framed my experience. I got callbacks from 4 FAANG companies in a week.",
     },
     {
-      image:
-        "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200",
-      name: "Avery Johnson",
-      handle: "@averywrites",
+      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80",
+      name: "Sarah Jenkins",
+      role: "Product Manager",
+      text: "I loved the premium templates. Clean, professional, and stood out beautifully on my interviewer's desk.",
     },
     {
-      image:
-        "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&auto=format&fit=crop&q=60",
-      name: "Jordan Lee",
-      handle: "@jordantalks",
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      name: "Emma Watson",
+      role: "Marketing Director",
+      text: "This tool saved me hours. The ATS optimization ensures my resume doesn't get lost in the void. Worth every penny.",
     },
     {
-      image:
-        "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=60",
-      name: "Avery Johnson",
-      handle: "@averywrites",
+      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      name: "David Smith",
+      role: "Financial Analyst",
+      text: "Sleek, fast, and incredibly intuitive. The AI text generation is like having a professional copywriter by your side.",
     },
   ];
 
   const CreateCard = ({ card }) => (
-    <div className="p-4 rounded-lg mx-4 shadow hover:shadow-lg transition-all duration-200 w-72 shrink-0">
-      <div className="flex gap-2">
-        <img
-          className="size-11 rounded-full"
-          src={card.image}
-          alt="User Image"
-        />
-        <div className="flex flex-col">
-          <div className="flex items-center gap-1">
-            <p>{card.name}</p>
-            <svg
-              className="mt-0.5 fill-green-500"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M4.555.72a4 4 0 0 1-.297.24c-.179.12-.38.202-.59.244a4 4 0 0 1-.38.041c-.48.039-.721.058-.922.129a1.63 1.63 0 0 0-.992.992c-.071.2-.09.441-.129.922a4 4 0 0 1-.041.38 1.6 1.6 0 0 1-.245.59 3 3 0 0 1-.239.297c-.313.368-.47.551-.56.743-.213.444-.213.96 0 1.404.09.192.247.375.56.743.125.146.187.219.24.297.12.179.202.38.244.59.018.093.026.189.041.38.039.48.058.721.129.922.163.464.528.829.992.992.2.071.441.09.922.129.191.015.287.023.38.041.21.042.411.125.59.245.078.052.151.114.297.239.368.313.551.47.743.56.444.213.96.213 1.404 0 .192-.09.375-.247.743-.56.146-.125.219-.187.297-.24.179-.12.38-.202.59-.244a4 4 0 0 1 .38-.041c.48-.039.721-.058.922-.129.464-.163.829-.528.992-.992.071-.2.09-.441.129-.922a4 4 0 0 1 .041-.38c.042-.21.125-.411.245-.59.052-.078.114-.151.239-.297.313-.368.47-.551.56-.743.213-.444.213-.96 0-1.404-.09-.192-.247-.375-.56-.743a4 4 0 0 1-.24-.297 1.6 1.6 0 0 1-.244-.59 3 3 0 0 1-.041-.38c-.039-.48-.058-.721-.129-.922a1.63 1.63 0 0 0-.992-.992c-.2-.071-.441-.09-.922-.129a4 4 0 0 1-.38-.041 1.6 1.6 0 0 1-.59-.245A3 3 0 0 1 7.445.72C7.077.407 6.894.25 6.702.16a1.63 1.63 0 0 0-1.404 0c-.192.09-.375.247-.743.56m4.07 3.998a.488.488 0 0 0-.691-.69l-2.91 2.91-.958-.957a.488.488 0 0 0-.69.69l1.302 1.302c.19.191.5.191.69 0z"
-              />
-            </svg>
-          </div>
-          <span className="text-xs text-slate-500">{card.handle}</span>
+    <div className="w-[350px] shrink-0 p-8 rounded-3xl bg-white border border-slate-100 shadow-xl shadow-slate-200/40 mx-4 flex flex-col justify-between">
+      <div className="flex gap-1 mb-6">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <svg key={star} className="size-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+          </svg>
+        ))}
+      </div>
+      <p className="text-slate-700 text-base leading-relaxed mb-8">"{card.text}"</p>
+      <div className="flex items-center gap-4 mt-auto">
+        <img className="size-12 rounded-full object-cover ring-2 ring-indigo-50" src={card.image} alt={card.name} />
+        <div>
+          <h4 className="font-bold text-slate-900">{card.name}</h4>
+          <p className="text-sm text-slate-500 font-medium">{card.role}</p>
         </div>
       </div>
-      <p className="text-sm py-4 text-gray-800">
-        Radiant made undercutting all of our competitors an absolute breeze.
-      </p>
     </div>
   );
+
   return (
-    <>
+    <div id="testimonials" className="py-24 bg-slate-50 overflow-hidden scroll-mt-12">
       <style>
         {`
-          @keyframes marqueeScroll {
+          @keyframes marqueeLeft {
               0% { transform: translateX(0%); }
               100% { transform: translateX(-50%); }
           }
-
-          .marquee-inner {
-              animation: marqueeScroll 25s linear infinite;
+          .animate-marquee {
+              animation: marqueeLeft 30s linear infinite;
           }
-
-          .marquee-reverse {
-              animation-direction: reverse;
+          .animate-marquee:hover {
+              animation-play-state: paused;
           }
         `}
       </style>
-      <div
-        id="testimonials"
-        className="flex flex-col items-center my-10 scroll-mt-12"
-      >
-        <div className="flex items-center gap-2 text-sm text-green-600 bg-green-400/10 rounded-full px-6 py-1.5">
-          <BookUserIcon className="size-4.5 stroke-gray-600" />
-          <span>Testimonials</span>
+      
+      <div className="max-w-7xl mx-auto px-6 flex flex-col items-center text-center mb-16">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-50 text-violet-700 text-sm font-semibold mb-6">
+          <MessageSquareQuote size={16} />
+          <span>Success Stories</span>
         </div>
-
         <Title
-          title="Don't just take our words"
-          description="Hear what our users say about us. We're always looking for ways to improve. If you have a positive experience with us, leave a review."
+          title="Loved by Top Performers"
+          description="Join thousands of professionals who have revolutionized their career trajectory with our intelligent resume builder."
         />
       </div>
-      <div className="marquee-row w-full mx-auto max-w-5xl overflow-hidden relative">
-        <div className="absolute left-0 top-0 h-full w-20 z-10 pointer-events-none bg-linear-to-r from-white to-transparent"></div>
-        <div className="marquee-inner flex transform-gpu min-w-[200%] pt-10 pb-5">
-          {[...cardsData, ...cardsData].map((card, index) => (
-            <CreateCard key={index} card={card} />
-          ))}
-        </div>
-        <div className="absolute right-0 top-0 h-full w-20 md:w-40 z-10 pointer-events-none bg-linear-to-l from-white to-transparent"></div>
-      </div>
 
-      <div className="marquee-row w-full mx-auto max-w-5xl overflow-hidden relative">
-        <div className="absolute left-0 top-0 h-full w-20 z-10 pointer-events-none bg-linear-to-r from-white to-transparent"></div>
-        <div className="marquee-inner marquee-reverse flex transform-gpu min-w-[200%] pt-10 pb-5">
-          {[...cardsData, ...cardsData].map((card, index) => (
-            <CreateCard key={index} card={card} />
+      <div className="relative w-full pb-10">
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none"></div>
+        
+        <div className="flex w-[200%] animate-marquee px-4">
+          {[...cardsData, ...cardsData].map((card, idx) => (
+            <CreateCard key={idx} card={card} />
           ))}
         </div>
-        <div className="absolute right-0 top-0 h-full w-20 md:w-40 z-10 pointer-events-none bg-linear-to-l from-white to-transparent"></div>
       </div>
-    </>
+    </div>
   );
 };
 
 export default Testimonials;
+

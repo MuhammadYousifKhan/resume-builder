@@ -1,136 +1,59 @@
-import { useState } from "react";
-import { Zap } from "lucide-react";
 import Title from "./Title";
+import { Sparkles, ShieldCheck, PieChart, Zap } from "lucide-react";
 
 const Features = () => {
-  const [isHover, setIsHover] = useState(false);
   return (
-    <div
-      id="features"
-      className="flex flex-col items-center my-10 scroll-mt-12"
-    >
-      <div className="flex items-center gap-2 text-sm text-green-600 bg-green-400/10 rounded-full px-6 py-1.5">
-        <Zap width={14} />
-        <span>Simple Process</span>
-      </div>
+    <div id="features" className="py-24 bg-white relative scroll-mt-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="flex flex-col items-center mb-16 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 text-indigo-700 text-sm font-semibold mb-6">
+            <Sparkles size={16} />
+            <span>Premium Experience</span>
+          </div>
+          <Title
+            title="Engineered for Success"
+            description="Our sophisticated tools guide you to create documents that recruiters love, with smart content generation and flawless formatting."
+          />
+        </div>
 
-      <Title
-        title="Build your resume"
-        description="Our streamlined process helps you create a professional resume in minutes with intelligent AI-powered tools and features."
-      />
-      <div className="flex flex-col md:flex-row items-center justify-center xl:-mt-10">
-        <img
-          className="max-w-2xl w-full xl:-ml-32"
-          src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/features/group-image-1.png"
-          alt=""
-        />
-        <div
-          className="px-4 md:px-0"
-          onMouseEnter={() => setIsHover(true)}
-          onMouseLeave={() => setIsHover(false)}
-        >
-          <div
-            className={
-              "flex items-center justify-center gap-6 max-w-md group cursor-pointer"
-            }
-          >
-            <div
-              className={`p-6 group-hover:bg-violet-100 border border-transparent group-hover:border-violet-300  flex gap-4 rounded-xl transition-colors ${
-                !isHover ? "border-violet-300 bg-violet-100" : ""
-              }`}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="size-6 stroke-violet-600"
-              >
-                <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
-                <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
-              </svg>
-              <div className="space-y-2">
-                <h3 className="text-base font-semibold text-slate-700">
-                  Real-Time Analytics
-                </h3>
-                <p className="text-sm text-slate-600 max-w-xs">
-                  Get instant insights into your finances with live dashboards.
-                </p>
-              </div>
+        <div className="grid md:grid-cols-3 gap-8 mt-12">
+          {/* Feature 1 */}
+          <div className="group rounded-3xl bg-slate-50 border border-slate-100 p-8 hover:bg-white hover:shadow-xl hover:shadow-indigo-900/5 transition-all duration-300">
+            <div className="size-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <Zap size={28} />
             </div>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">AI-Powered Content</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Stuck on what to say? Our AI analyzes your role and generates compelling bullet points that highlight your impact.
+            </p>
           </div>
-          <div className="flex items-center justify-center gap-6 max-w-md group cursor-pointer">
-            <div className="p-6 group-hover:bg-green-100 border border-transparent group-hover:border-green-300 flex gap-4 rounded-xl transition-colors">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="size-6 stroke-green-600"
-              >
-                <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
-              </svg>
-              <div className="space-y-2">
-                <h3 className="text-base font-semibold text-slate-700">
-                  Bank-Grade Security
-                </h3>
-                <p className="text-sm text-slate-600 max-w-xs">
-                  End-to-end encryption, 2FA, compliance with GDPR standards.
-                </p>
-              </div>
+
+          {/* Feature 2 */}
+          <div className="group rounded-3xl bg-slate-50 border border-slate-100 p-8 hover:bg-white hover:shadow-xl hover:shadow-indigo-900/5 transition-all duration-300 md:-translate-y-4">
+            <div className="size-14 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <PieChart size={28} />
             </div>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">ATS-Optimized</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Every template is rigorously tested against major Applicant Tracking Systems to ensure your resume actually gets read.
+            </p>
           </div>
-          <div className="flex items-center justify-center gap-6 max-w-md group cursor-pointer">
-            <div className="p-6 group-hover:bg-orange-100 border border-transparent group-hover:border-orange-300 flex gap-4 rounded-xl transition-colors">
-              <svg
-                className="size-6 stroke-orange-600"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 15V3" />
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <path d="m7 10 5 5 5-5" />
-              </svg>
-              <div className="space-y-2">
-                <h3 className="text-base font-semibold text-slate-700">
-                  Customizable Reports
-                </h3>
-                <p className="text-sm text-slate-600 max-w-xs">
-                  Export professional, audit-ready financial reports for tax or
-                  internal review.
-                </p>
-              </div>
+
+          {/* Feature 3 */}
+          <div className="group rounded-3xl bg-slate-50 border border-slate-100 p-8 hover:bg-white hover:shadow-xl hover:shadow-indigo-900/5 transition-all duration-300">
+            <div className="size-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <ShieldCheck size={28} />
             </div>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">Bank-Grade Privacy</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Your career data belongs to you. We employ end-to-end encryption and adhere to strict privacy standards globally.
+            </p>
           </div>
         </div>
       </div>
-      <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-            
-                * {
-                    font-family: 'Poppins', sans-serif;
-                }
-            `}</style>
     </div>
   );
 };
 
 export default Features;
+

@@ -3,9 +3,6 @@
 **AI-powered resume builder built with React, Vite & Express**  
 Create, customise and download professional-looking CVs in just a few minutes.
 
-## 🚀 Live Demo  
-[Visit the app](https://ai-resume-builder-iota-one.vercel.app)
-
 ## 🧰 Tech Stack  
 - **Frontend:** React, Vite, TailwindCSS  
 - **Backend:** Node.js, Express  
@@ -29,7 +26,7 @@ Resume-Builder/
 
 ### 1. Clone the repo  
 ```bash
-git clone https://github.com/AdarshSugandhe/Resume-Builder.git
+git clone https://github.com/MuhammadYousifKhan/Resume-Builder.git
 cd Resume-Builder
 ```
 ### 2. Install dependencies

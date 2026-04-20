@@ -1,11 +1,11 @@
 const Banner = () => {
   return (
-    <div className="w-full py-2.5 font-medium text-sm text-green-800 text-center bg-linear-to-r from-[#ABFF7E] to-[#FDFEFF]">
-      <p>
-        <span className="px-3 py-1 rounded-lg text-white bg-green-600 mr-2">
-          New
+    <div className="w-full py-3 font-medium text-sm text-indigo-100 text-center bg-indigo-900 border-b border-indigo-800/50">
+      <p className="flex items-center justify-center gap-3">
+        <span className="px-3 py-1 rounded-full text-xs font-bold text-indigo-900 bg-indigo-100 uppercase tracking-wide">
+          New Feature
         </span>
-        AI Website Builder
+        <span>Introducing AI Cover Letter Generation. <a href="#" className="underline underline-offset-4 decoration-indigo-400/50 hover:decoration-indigo-300 hover:text-white transition-all">Try it now &rarr;</a></span>
       </p>
     </div>
   );
