@@ -16,7 +16,7 @@ const Features = () => {
           />
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 mt-12">
+        <div className="grid md:grid-cols-3 gap-6 md:gap-8 mt-12">
           {/* Feature 1 */}
           <div className="group rounded-3xl bg-slate-50 border border-slate-100 p-8 hover:bg-white hover:shadow-xl hover:shadow-indigo-900/5 transition-all duration-300">
             <div className="size-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
@@ -29,7 +29,7 @@ const Features = () => {
           </div>
 
           {/* Feature 2 */}
-          <div className="group rounded-3xl bg-slate-50 border border-slate-100 p-8 hover:bg-white hover:shadow-xl hover:shadow-indigo-900/5 transition-all duration-300 md:-translate-y-4">
+          <div className="group rounded-3xl bg-slate-50 border border-slate-100 p-8 hover:bg-white hover:shadow-xl hover:shadow-indigo-900/5 transition-all duration-300 lg:-translate-y-4">
             <div className="size-14 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
               <PieChart size={28} />
             </div>

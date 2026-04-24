@@ -25,7 +25,7 @@ const CertificationForm = ({ data, onChange }) => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
             Certification
@@ -37,7 +37,7 @@ const CertificationForm = ({ data, onChange }) => {
 
         <button
           onClick={addCertification}
-          className="flex items-center gap-2 px-3 py-2 text-sm bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
+          className="flex items-center gap-2 px-3 py-2 text-sm bg-indigo-50 text-indigo-800 rounded-lg hover:bg-indigo-200 transition-colors"
         >
           <Plus className="size-4" />
           Add Certification
@@ -79,7 +79,7 @@ const CertificationForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Certificate Name"
-                  className=" px-3 py-2 text-sm"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
                 />
                 <input
                   value={certification.issuer || ""}
@@ -88,7 +88,7 @@ const CertificationForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Issuer"
-                  className=" px-3 py-2 text-sm"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
                 />
                 <input
                   value={certification.credential_url || ""}
@@ -97,7 +97,7 @@ const CertificationForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Credential Url"
-                  className=" px-3 py-2 text-sm"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
                 />
                 <input
                   value={certification.issue_date || ""}
@@ -105,7 +105,7 @@ const CertificationForm = ({ data, onChange }) => {
                     updateCertification(index, "issue_date", e.target.value)
                   }
                   type="month"
-                  className=" px-3 py-2 text-sm disabled:bg-gray-100"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg disabled:bg-gray-100"
                 />
               </div>
 
@@ -116,7 +116,7 @@ const CertificationForm = ({ data, onChange }) => {
                 }
                 type="text"
                 placeholder="Description"
-                className=" px-3 py-2 text-sm w-full"
+                className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
               />
             </div>
           ))}

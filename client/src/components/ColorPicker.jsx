@@ -26,7 +26,7 @@ const ColorPicker = ({ selectedColor, onChange }) => {
         <Palette size={16} /> <span className="max-sm:hidden">Accent</span>
       </button>
       {isOpen && (
-        <div className="grid grid-cols-4 w-60 gap-2 absolute top-full left-0 right-0 p-3 mt-2 z-10 bg-white rounded-md border border-gray-200 shadow-sm">
+        <div className="grid grid-cols-4 w-[min(15rem,calc(100vw-2rem))] gap-2 absolute top-full left-0 p-3 mt-2 z-10 bg-white rounded-xl border border-gray-200 shadow-sm">
           {colors.map((color) => (
             <div
               key={color.value}

@@ -53,7 +53,7 @@ const ExperienceForm = ({ data, onChange }) => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
             Professional Experience
@@ -63,7 +63,7 @@ const ExperienceForm = ({ data, onChange }) => {
 
         <button
           onClick={addExperience}
-          className="flex items-center gap-2 px-3 py-2 text-sm bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
+          className="flex items-center gap-2 px-3 py-2 text-sm bg-indigo-50 text-indigo-800 rounded-lg hover:bg-indigo-200 transition-colors"
         >
           <Plus className="size-4" />
           Add Experience
@@ -79,10 +79,7 @@ const ExperienceForm = ({ data, onChange }) => {
       ) : (
         <div className="space-y-4">
           {data.map((experience, index) => (
-            <div
-              key={index}
-              className="p-4 border border-gray-200 rounded-lg space-y-3"
-            >
+            <div key={index} className="p-4 border border-gray-200 rounded-lg space-y-3">
               <div className="flex justify-between items-start">
                 <h4>Experience #{index + 1}</h4>
                 <button
@@ -101,7 +98,7 @@ const ExperienceForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Company Name"
-                  className=" px-3 py-2 text-sm rounded-lg"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
                 />
                 <input
                   value={experience.position || ""}
@@ -110,7 +107,7 @@ const ExperienceForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Job Title"
-                  className=" px-3 py-2 text-sm rounded-lg"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
                 />
                 <input
                   value={experience.start_date || ""}
@@ -118,7 +115,7 @@ const ExperienceForm = ({ data, onChange }) => {
                     updateExperience(index, "start_date", e.target.value)
                   }
                   type="month"
-                  className=" px-3 py-2 text-sm rounded-lg"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
                 />
                 <input
                   value={experience.end_date || ""}
@@ -127,7 +124,7 @@ const ExperienceForm = ({ data, onChange }) => {
                   }
                   type="month"
                   disabled={experience.is_current}
-                  className=" px-3 py-2 text-sm rounded-lg disabled:bg-gray-100"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg disabled:bg-gray-100"
                 />
               </div>
 
@@ -150,7 +147,7 @@ const ExperienceForm = ({ data, onChange }) => {
               </label>
 
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <label className="text-sm font-medium">Job Description</label>
                   <button
                     className="flex items-center gap-1 px-2 py-1 text-sm bg-purple-100 text-purple-700 rounded hover:bg-purple-200 transition-colors disabled:opacity-50"
@@ -178,7 +175,7 @@ const ExperienceForm = ({ data, onChange }) => {
                   onChange={(e) =>
                     updateExperience(index, "description", e.target.value)
                   }
-                  className="w-full text-sm px-3 py-2 rounded-lg resize-none"
+                  className="w-full border border-slate-300 text-sm px-3 py-2 rounded-lg resize-none"
                   placeholder="Describe your key responsibilities and achievements..."
                 />
               </div>

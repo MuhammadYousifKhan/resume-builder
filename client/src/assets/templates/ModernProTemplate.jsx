@@ -20,8 +20,8 @@ const ModernProTemplate = ({ data, accentColor }) => {
   };
   return (
     <div className="max-w-5xl mx-auto bg-white text-zinc-800 py-3 m-0">
-      <header className="flex border-b border-gray-300">
-        <div className="w-1/4 shrink-0 px-6 py-2">
+      <header className="flex flex-col sm:flex-row border-b border-gray-300">
+        <div className="w-full sm:w-1/4 shrink-0 px-6 py-2 flex justify-center sm:justify-start">
           <div className="w-28 h-28 overflow-hidden rounded-md shadow-md">
             {data.personal_info?.image ? (
               <img
@@ -38,8 +38,8 @@ const ModernProTemplate = ({ data, accentColor }) => {
           </div>
         </div>
 
-        <div className="flex flex-col justify-center w-3/4 py-4 pr-6">
-          <h1 className="text-4xl font-bold text-gray-900 mb-0.5">
+        <div className="flex flex-col justify-center w-full sm:w-3/4 py-4 px-6 sm:pr-6 sm:pl-0">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-0.5">
             {data.personal_info?.full_name || "Your Name"}
           </h1>
           <p className="text-xl font-medium text-gray-600 mb-1">
@@ -129,8 +129,8 @@ const ModernProTemplate = ({ data, accentColor }) => {
         </div>
       </header>
 
-      <div className="grid grid-cols-3 divide-x divide-gray-300">
-        <main className="col-span-2 px-6 py-4 space-y-2">
+      <div className="grid sm:grid-cols-3 sm:divide-x divide-gray-300">
+        <main className="sm:col-span-2 px-6 py-4 space-y-2">
           {data.professional_summary && (
             <section>
               <h2
@@ -227,7 +227,7 @@ const ModernProTemplate = ({ data, accentColor }) => {
           )}
         </main>
 
-        <aside className="col-span-1 px-6 py-4 space-y-2">
+        <aside className="sm:col-span-1 px-6 py-4 space-y-2 border-t sm:border-t-0">
           {data.education && data.education.length > 0 && (
             <section>
               <h2

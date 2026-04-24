@@ -1,6 +1,8 @@
 import imageKit from "../configs/imageKit.js";
 import Resume from "../models/Resume.js";
+import User from "../models/User.js";
 import fs from "fs";
+import { getFieldConfig, normalizeField } from "../utils/templateCatalog.js";
 
 //controller for creating a new resume
 // POST: /api/resumes/create
@@ -9,8 +11,23 @@ export const createResume = async (req, res) => {
     const userId = req.userId;
 
     const { title } = req.body;
+    const user = await User.findById(userId).select("careerProfile");
+    const field = normalizeField(user?.careerProfile?.field);
+    const fieldConfig = getFieldConfig(field);
 
-    const newResume = await Resume.create({ userId, title });
+    const newResume = await Resume.create({
+      userId,
+      title,
+      template: fieldConfig.defaultTemplate,
+      templateCategory: field,
+      templateTags: [field, fieldConfig.tone],
+      audienceProfile: {
+        field,
+        subfield: user?.careerProfile?.subfield || "",
+        experienceLevel: user?.careerProfile?.experienceLevel || "entry",
+        targetRole: user?.careerProfile?.targetRole || "",
+      },
+    });
 
     return res
       .status(201)

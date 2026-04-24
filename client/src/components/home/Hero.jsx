@@ -1,10 +1,18 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Hero = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { user } = useSelector((state) => state.auth);
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+  const isTemplates = location.pathname === "/templates";
+
+  const desktopNavClass = (active) =>
+    active
+      ? "text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-full"
+      : "hover:text-indigo-600 transition-colors";
 
   return (
     <>
@@ -14,7 +22,7 @@ const Hero = () => {
         <div className="absolute top-0 -translate-y-12 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-indigo-500/20 blur-[120px] rounded-full pointer-events-none"></div>
 
         {/* Navbar */}
-        <nav className="relative z-50 flex items-center justify-between w-full py-6 px-6 md:px-16 lg:px-24 xl:px-40 text-sm font-medium">
+        <nav className="fixed top-0 left-0 right-0 z-[70] flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm font-medium bg-white/80 backdrop-blur-md border-b border-slate-200/70">
           <Link to="/" className="flex items-center gap-2">
             <div className="size-8 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/30">
               <span className="text-white font-bold text-lg">R</span>
@@ -23,7 +31,8 @@ const Hero = () => {
           </Link>
 
           <div className="hidden md:flex items-center gap-8 text-slate-600">
-            <a href="#" className="hover:text-indigo-600 transition-colors">Home</a>
+            <Link to="/" className={desktopNavClass(isHome)}>Home</Link>
+            <Link to="/templates" className={desktopNavClass(isTemplates)}>Templates</Link>
             <a href="#features" className="hover:text-indigo-600 transition-colors">Features</a>
             <a href="#testimonials" className="hover:text-indigo-600 transition-colors">Testimonials</a>
             <a href="#cta" className="hover:text-indigo-600 transition-colors">Contact</a>
@@ -63,12 +72,29 @@ const Hero = () => {
 
         {/* Mobile Menu */}
         <div
-          className={`fixed inset-0 z-100 bg-slate-900/40 backdrop-blur-md flex flex-col items-center justify-center text-lg gap-8 md:hidden transition-all duration-300 ${
+          className={`fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-md flex flex-col items-center justify-center text-lg gap-8 md:hidden transition-all duration-300 ${
             menuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
           }`}
         >
           <div className={`flex flex-col items-center gap-8 transform transition-transform duration-500 delay-100 ${menuOpen ? "translate-y-0" : "translate-y-8"}`}>
-            <a href="/" onClick={() => setMenuOpen(false)} className="text-white font-medium hover:text-indigo-300">Home</a>
+            <Link
+              to="/"
+              onClick={() => setMenuOpen(false)}
+              className={`font-medium ${
+                isHome ? "text-indigo-300" : "text-white hover:text-indigo-300"
+              }`}
+            >
+              Home
+            </Link>
+            <Link
+              to="/templates"
+              onClick={() => setMenuOpen(false)}
+              className={`font-medium ${
+                isTemplates ? "text-indigo-300" : "text-white hover:text-indigo-300"
+              }`}
+            >
+              Templates
+            </Link>
             <a href="#features" onClick={() => setMenuOpen(false)} className="text-white font-medium hover:text-indigo-300">Features</a>
             <a href="#testimonials" onClick={() => setMenuOpen(false)} className="text-white font-medium hover:text-indigo-300">Testimonials</a>
             <a href="#cta" onClick={() => setMenuOpen(false)} className="text-white font-medium hover:text-indigo-300">Contact</a>
@@ -81,18 +107,18 @@ const Hero = () => {
                  Dashboard
                </Link>
             ) : (
-              <div className="flex gap-4 mt-4">
+              <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full px-6">
                 <Link
                   to="/app?state=login"
                   onClick={() => setMenuOpen(false)}
-                  className="px-6 py-2 bg-white/10 text-white rounded-full font-medium"
+                  className="px-6 py-2 bg-white/10 text-white rounded-full font-medium text-center"
                 >
                   Log in
                 </Link>
                 <Link
                   to="/app?state=register"
                   onClick={() => setMenuOpen(false)}
-                  className="px-6 py-2 bg-white text-indigo-600 rounded-full font-medium"
+                  className="px-6 py-2 bg-white text-indigo-600 rounded-full font-medium text-center"
                 >
                   Get Started
                 </Link>
@@ -108,7 +134,7 @@ const Hero = () => {
         </div>
 
         {/* Hero Section */}
-        <div className="relative z-10 flex flex-col items-center justify-center pt-24 pb-16 px-4 md:px-16 lg:px-24 xl:px-40">
+        <div className="relative z-10 flex flex-col items-center justify-center pt-36 md:pt-40 pb-16 px-4 md:px-16 lg:px-24 xl:px-40">
           
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-sm font-medium mb-8 shadow-sm">
             <span className="flex h-2 w-2 rounded-full bg-indigo-600"></span>

@@ -25,7 +25,7 @@ const EducationForm = ({ data, onChange }) => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
             Education
@@ -35,7 +35,7 @@ const EducationForm = ({ data, onChange }) => {
 
         <button
           onClick={addEducation}
-          className="flex items-center gap-2 px-3 py-2 text-sm bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
+          className="flex items-center gap-2 px-3 py-2 text-sm bg-indigo-50 text-indigo-800 rounded-lg hover:bg-indigo-200 transition-colors"
         >
           <Plus className="size-4" />
           Add Education
@@ -73,7 +73,7 @@ const EducationForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Institution Name"
-                  className=" px-3 py-2 text-sm"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
                 />
                 <input
                   value={education.degree || ""}
@@ -82,7 +82,7 @@ const EducationForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Degree (e.g., Bachelor's, Master's)"
-                  className=" px-3 py-2 text-sm"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
                 />
                 <input
                   value={education.field || ""}
@@ -91,7 +91,7 @@ const EducationForm = ({ data, onChange }) => {
                   }
                   type="text"
                   placeholder="Field of Study"
-                  className=" px-3 py-2 text-sm"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
                 />
                 <input
                   value={education.graduation_date || ""}
@@ -99,7 +99,7 @@ const EducationForm = ({ data, onChange }) => {
                     updateEducation(index, "graduation_date", e.target.value)
                   }
                   type="month"
-                  className=" px-3 py-2 text-sm disabled:bg-gray-100"
+                  className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg disabled:bg-gray-100"
                 />
               </div>
 
@@ -108,7 +108,7 @@ const EducationForm = ({ data, onChange }) => {
                 onChange={(e) => updateEducation(index, "gpa", e.target.value)}
                 type="text"
                 placeholder="GPA (optional)"
-                className=" px-3 py-2 text-sm"
+                className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
               />
             </div>
           ))}

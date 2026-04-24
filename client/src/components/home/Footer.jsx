@@ -1,6 +1,6 @@
 const Footer = () => {
   return (
-    <footer className="w-full py-16 px-6 md:px-16 lg:px-24 xl:px-40 text-sm text-slate-500 bg-slate-50 border-t border-slate-200/60">
+    <footer className="w-full py-16 px-6 sm:px-8 md:px-16 lg:px-24 xl:px-40 text-sm text-slate-500 bg-slate-50 border-t border-slate-200/60">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-12 md:gap-8">
         
         <div className="max-w-sm">
@@ -25,7 +25,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 md:gap-16">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 md:gap-16">
           <div>
             <h4 className="font-semibold text-slate-900 mb-4">Product</h4>
             <ul className="space-y-3">
@@ -55,9 +55,9 @@ const Footer = () => {
 
       </div>
       
-      <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <p>&copy; {new Date().getFullYear()} ResumeAI Inc. All rights reserved.</p>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap justify-center gap-6">
           <a href="#" className="hover:text-indigo-600 transition-colors">Privacy Policy</a>
           <a href="#" className="hover:text-indigo-600 transition-colors">Terms of Service</a>
         </div>

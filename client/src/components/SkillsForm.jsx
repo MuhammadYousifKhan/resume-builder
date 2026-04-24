@@ -25,19 +25,19 @@ const SkillsForm = ({ data, onChange }) => {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
+        <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900 font-bold tracking-tight">
           Skills
         </h3>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-slate-500 font-medium">
           Add your technical and soft skills
         </p>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex flex-col sm:flex-row gap-2">
         <input
           type="text"
           placeholder="Enter a skill (e.g., JavaScript, Project Management"
-          className="flex-1 px-3 py-2 text-sm"
+          className="flex-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
           onChange={(e) => setNewSkill(e.target.value)}
           value={newSkill}
           onKeyDown={handleKeyPress}
@@ -46,7 +46,7 @@ const SkillsForm = ({ data, onChange }) => {
         <button
           onClick={addSkill}
           disabled={!newSkill.trim()}
-          className="flex items-center gap-2 px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex items-center justify-center gap-2 px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Plus className="size-4" /> Add
         </button>
@@ -70,7 +70,7 @@ const SkillsForm = ({ data, onChange }) => {
           ))}
         </div>
       ) : (
-        <div className="text-center py-6 text-gray-500">
+        <div className="text-center py-6 text-slate-500 font-medium">
           <Sparkles className="w-10 h-10 mx-auto mb-2 text-gray-300" />
           <p>No Skill added yet.</p>
           <p className="text-sm">Add your technical and soft skills above.</p>

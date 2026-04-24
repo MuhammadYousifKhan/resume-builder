@@ -23,7 +23,7 @@ const ProjectForm = ({ data, onChange }) => {
 
   return (
     <div>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
             Projects
@@ -33,7 +33,7 @@ const ProjectForm = ({ data, onChange }) => {
 
         <button
           onClick={addProject}
-          className="flex items-center gap-2 px-3 py-2 text-sm bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
+          className="flex items-center gap-2 px-3 py-2 text-sm bg-indigo-50 text-indigo-800 rounded-lg hover:bg-indigo-200 transition-colors"
         >
           <Plus className="size-4" />
           Add Project
@@ -56,20 +56,20 @@ const ProjectForm = ({ data, onChange }) => {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input
                 value={project.name || ""}
                 onChange={(e) => updateProject(index, "name", e.target.value)}
                 type="text"
                 placeholder="Project Name"
-                className=" px-3 py-2 text-sm rounded-lg"
+                className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
               />
               <input
                 value={project.type || ""}
                 onChange={(e) => updateProject(index, "type", e.target.value)}
                 type="text"
                 placeholder="Project Type"
-                className=" px-3 py-2 text-sm rounded-lg"
+                className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
               />
             </div>
             <input
@@ -77,7 +77,7 @@ const ProjectForm = ({ data, onChange }) => {
               onChange={(e) => updateProject(index, "link", e.target.value)}
               type="text"
               placeholder="Project Link"
-              className=" px-3 py-2 text-sm rounded-lg w-full"
+              className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg"
             />
               <textarea
                 value={project.description || ""}
@@ -87,7 +87,7 @@ const ProjectForm = ({ data, onChange }) => {
                 type="text"
                 rows={4}
                 placeholder="Describe your project..."
-                className=" px-3 py-2 text-sm rounded-lg resize-none w-full"
+                className="w-full border border-slate-300 px-3 py-2 text-sm rounded-lg resize-none"
               />
           </div>
         ))}

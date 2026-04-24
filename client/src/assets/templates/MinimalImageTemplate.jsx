@@ -21,8 +21,8 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
 
   return (
     <div className="max-w-5xl mx-auto bg-white text-zinc-800">
-      <div className="grid grid-cols-3">
-        <div className="col-span-1 py-7">
+      <div className="grid sm:grid-cols-3">
+        <div className="sm:col-span-1 py-7">
           {/* Image */}
           {data.personal_info?.image &&
           typeof data.personal_info.image === "string" ? (
@@ -47,8 +47,8 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
         </div>
 
         {/* Name + Title */}
-        <div className="col-span-2 flex flex-col justify-center py-7 px-4">
-          <h1 className="text-4xl font-bold text-zinc-700 tracking-widest">
+        <div className="sm:col-span-2 flex flex-col justify-center py-7 px-4 text-center sm:text-left">
+          <h1 className="text-3xl sm:text-4xl font-bold text-zinc-700 tracking-widest">
             {data.personal_info?.full_name || "Your Name"}
           </h1>
           <p className="uppercase text-zinc-600 font-medium text-sm tracking-widest">
@@ -57,7 +57,7 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
         </div>
 
         {/* Left Sidebar */}
-        <aside className="col-span-1 border-r border-zinc-400 p-6 pt-0">
+        <aside className="sm:col-span-1 sm:border-r border-zinc-400 p-6 pt-0 border-t sm:border-t-0">
           {/* Contact */}
           <section className="mb-4">
             <h2 className="text-sm font-semibold tracking-widest text-zinc-600 mb-3">
@@ -186,7 +186,7 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
         </aside>
 
         {/* Right Content */}
-        <main className="col-span-2 p-6 pt-0">
+        <main className="sm:col-span-2 p-6 pt-0">
           {/* Summary */}
           {data.professional_summary && (
             <section className="mb-2">

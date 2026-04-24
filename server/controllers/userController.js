@@ -2,6 +2,7 @@ import bcrypt, { hashSync } from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 import Resume from "../models/Resume.js";
+import { getFieldConfig, normalizeField } from "../utils/templateCatalog.js";
 
 const generateToken = (userId) => {
   const token = jwt.sign({ userId }, process.env.JWT_SECRET, {
@@ -13,7 +14,7 @@ const generateToken = (userId) => {
 // POST: /api/users/register
 export const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, careerProfile } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({ message: "Missing required fields" });
@@ -26,10 +27,21 @@ export const registerUser = async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
+    const normalizedField = normalizeField(careerProfile?.field);
+    const fieldConfig = getFieldConfig(normalizedField);
     const newUser = await User.create({
       name,
       email,
       password: hashedPassword,
+      careerProfile: {
+        field: normalizedField,
+        subfield: careerProfile?.subfield || "",
+        experienceLevel: careerProfile?.experienceLevel || "entry",
+        targetRole: careerProfile?.targetRole || "",
+        preferredTone: careerProfile?.preferredTone || fieldConfig.tone,
+        preferredSections:
+          careerProfile?.preferredSections || fieldConfig.defaultSections,
+      },
     });
 
     const token = generateToken(newUser._id);
@@ -83,6 +95,68 @@ export const getUserById = async (req, res) => {
     user.password = undefined;
 
     return res.status(200).json({ user });
+  } catch (error) {
+    return res.status(400).json({ message: error.message });
+  }
+};
+
+// PUT: /api/users/profile
+export const updateUserProfile = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const { name, careerProfile } = req.body;
+
+    const existingUser = await User.findById(userId);
+
+    if (!existingUser) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const normalizedField = normalizeField(
+      careerProfile?.field || existingUser.careerProfile?.field
+    );
+    const fieldConfig = getFieldConfig(normalizedField);
+
+    const nextCareerProfile = {
+      field: normalizedField,
+      subfield:
+        careerProfile?.subfield ?? existingUser.careerProfile?.subfield ?? "",
+      experienceLevel:
+        careerProfile?.experienceLevel ||
+        existingUser.careerProfile?.experienceLevel ||
+        "entry",
+      targetRole:
+        careerProfile?.targetRole ?? existingUser.careerProfile?.targetRole ?? "",
+      preferredTone:
+        careerProfile?.preferredTone ||
+        existingUser.careerProfile?.preferredTone ||
+        fieldConfig.tone,
+      preferredSections:
+        careerProfile?.preferredSections ||
+        existingUser.careerProfile?.preferredSections ||
+        fieldConfig.defaultSections,
+    };
+
+    const payload = {
+      careerProfile: nextCareerProfile,
+    };
+
+    if (typeof name === "string" && name.trim()) {
+      payload.name = name.trim();
+    }
+
+    const user = await User.findByIdAndUpdate(
+      userId,
+      payload,
+      { new: true }
+    );
+
+    user.password = undefined;
+
+    return res.status(200).json({
+      message: "Profile updated successfully",
+      user,
+    });
   } catch (error) {
     return res.status(400).json({ message: error.message });
   }

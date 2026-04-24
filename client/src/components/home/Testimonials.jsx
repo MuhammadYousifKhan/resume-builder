@@ -30,7 +30,7 @@ const Testimonials = () => {
   ];
 
   const CreateCard = ({ card }) => (
-    <div className="w-[350px] shrink-0 p-8 rounded-3xl bg-white border border-slate-100 shadow-xl shadow-slate-200/40 mx-4 flex flex-col justify-between">
+    <div className="w-[85vw] sm:w-[350px] shrink-0 p-6 sm:p-8 rounded-3xl bg-white border border-slate-100 shadow-xl shadow-slate-200/40 mx-2 sm:mx-4 flex flex-col justify-between">
       <div className="flex gap-1 mb-6">
         {[1, 2, 3, 4, 5].map((star) => (
           <svg key={star} className="size-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
@@ -78,8 +78,8 @@ const Testimonials = () => {
       </div>
 
       <div className="relative w-full pb-10">
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none"></div>
         
         <div className="flex w-[200%] animate-marquee px-4">
           {[...cardsData, ...cardsData].map((card, idx) => (
