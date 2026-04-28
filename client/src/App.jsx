@@ -10,6 +10,7 @@ import api from "./configs/api";
 import { login, setLoading } from "./app/features/authSlice";
 import { useEffect } from "react";
 import { Toaster } from "react-hot-toast";
+import Navbar from "./components/Navbar";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -44,6 +45,7 @@ const App = () => {
   return (
     <>
       <Toaster />
+      <Navbar />
       <div key={location.pathname} className="page-transition-enter">
         <Routes location={location}>
           <Route path="/" element={<Home />} />

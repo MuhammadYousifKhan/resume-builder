@@ -13,6 +13,7 @@ const Navbar = () => {
   const location = useLocation();
   const dispatch = useDispatch();
   const [showProfileEditor, setShowProfileEditor] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [profileDraft, setProfileDraft] = useState({
     name: '',
@@ -100,36 +101,132 @@ const Navbar = () => {
             </Link>
           )}
         </div>
-        <div className="flex items-center gap-6">
-          {user && (
-            <button
-              type="button"
-              onClick={() => setShowProfileEditor(true)}
-              className="sm:hidden size-9 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold border border-indigo-200"
-            >
-              {user.name?.charAt(0).toUpperCase() || 'U'}
-            </button>
-          )}
-          {user && (
-            <button
-              type="button"
-              onClick={() => setShowProfileEditor(true)}
-              className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-full hover:border-indigo-200 hover:bg-indigo-50/50 transition-colors"
-            >
-              <div className="size-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">
+        <div className="flex items-center gap-4">
+          {user ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setShowProfileEditor(true)}
+                className="sm:hidden size-9 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold border border-indigo-200"
+              >
                 {user.name?.charAt(0).toUpperCase() || 'U'}
-              </div>
-              <span className="text-sm font-medium text-slate-700">{user.name}</span>
-            </button>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowProfileEditor(true)}
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-full hover:border-indigo-200 hover:bg-indigo-50/50 transition-colors"
+              >
+                <div className="size-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">
+                  {user.name?.charAt(0).toUpperCase() || 'U'}
+                </div>
+                <span className="text-sm font-medium text-slate-700">{user.name}</span>
+              </button>
+              <button
+                onClick={logoutUser}
+                className="hidden md:block text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors px-4 py-2 hover:bg-indigo-50 rounded-full"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <div className="hidden md:flex gap-3">
+              <Link
+                to="/app?state=login"
+                className="px-5 py-2.5 rounded-full text-slate-700 hover:text-indigo-600 hover:bg-indigo-50 transition-all font-medium text-sm"
+              >
+                Log in
+              </Link>
+              <Link
+                to="/app?state=register"
+                className="flex items-center gap-2 px-6 py-2.5 bg-slate-900 hover:bg-slate-800 shadow-md shadow-slate-900/20 transition-all rounded-full text-white font-medium text-sm"
+              >
+                Get Started
+              </Link>
+            </div>
           )}
+
+          {/* Mobile menu button */}
           <button
-            onClick={logoutUser}
-            className="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors px-4 py-2 hover:bg-indigo-50 rounded-full"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden text-slate-800 active:scale-95 transition ml-2"
           >
-            Sign out
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           </button>
         </div>
       </nav>
+
+      {/* Mobile Menu */}
+      <div
+        className={`fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-md flex flex-col items-center justify-center text-lg gap-8 md:hidden transition-all duration-300 ${
+          menuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
+        }`}
+      >
+        <div className={`flex flex-col items-center gap-8 transform transition-transform duration-500 delay-100 ${menuOpen ? 'translate-y-0' : 'translate-y-8'}`}>
+          <Link
+            to="/"
+            onClick={() => setMenuOpen(false)}
+            className={`font-medium ${
+              isHome ? 'text-indigo-300' : 'text-white hover:text-indigo-300'
+            }`}
+          >
+            Home
+          </Link>
+          <Link
+            to="/templates"
+            onClick={() => setMenuOpen(false)}
+            className={`font-medium ${
+              isTemplates ? 'text-indigo-300' : 'text-white hover:text-indigo-300'
+            }`}
+          >
+            Templates
+          </Link>
+          {user ? (
+            <>
+              <Link
+                to="/app"
+                onClick={() => setMenuOpen(false)}
+                className={`font-medium ${
+                  isDashboard ? 'text-indigo-300' : 'text-white hover:text-indigo-300'
+                }`}
+              >
+                Dashboard
+              </Link>
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  logoutUser();
+                }}
+                className="mt-4 px-6 py-2 bg-indigo-600 hover:bg-indigo-700 transition-colors text-white rounded-full font-medium"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full px-6">
+              <Link
+                to="/app?state=login"
+                onClick={() => setMenuOpen(false)}
+                className="px-6 py-2 bg-white/10 text-white rounded-full font-medium text-center"
+              >
+                Log in
+              </Link>
+              <Link
+                to="/app?state=register"
+                onClick={() => setMenuOpen(false)}
+                className="px-6 py-2 bg-white text-indigo-600 rounded-full font-medium text-center"
+              >
+                Get Started
+              </Link>
+            </div>
+          )}
+          <button
+            onClick={() => setMenuOpen(false)}
+            className="mt-8 active:scale-95 size-12 flex items-center justify-center bg-white/10 hover:bg-white/20 transition-colors text-white rounded-full"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
 
       {showProfileEditor && (
         <div

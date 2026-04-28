@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
-import Navbar from "../components/Navbar";
 import ResumePreview from "../components/ResumePreview";
 import Footer from "../components/home/Footer";
 import {
@@ -51,7 +50,6 @@ const Templates = () => {
 
   return (
     <div className="bg-slate-50 min-h-screen flex flex-col font-sans">
-      <Navbar />
       <div className="relative w-full bg-indigo-900 py-20 sm:py-24 pb-28 sm:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-20 bg-[url('https://res.cloudinary.com/dqs1u2uoy/image/upload/v1714465809/grid-pattern_qxg3r7.png')] bg-center"></div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[800px] h-[280px] sm:h-[400px] bg-indigo-500/40 blur-[120px] rounded-full pointer-events-none z-0"></div>
