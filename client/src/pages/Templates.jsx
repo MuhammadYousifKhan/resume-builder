@@ -98,7 +98,7 @@ const Templates = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 xl:gap-7 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 xl:gap-7 items-stretch">
             {recommendedTemplates.map((tpl) => (
               <TemplateCard key={tpl.id} tpl={tpl} />
             ))}
@@ -117,7 +117,7 @@ const Templates = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 xl:gap-7 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-5 xl:gap-7 items-stretch">
             {templateCatalog.map((tpl) => (
               <TemplateCard key={tpl.id} tpl={tpl} />
             ))}
@@ -133,7 +133,7 @@ const Templates = () => {
 const TemplateCard = ({ tpl }) => {
   return (
     <div className="bg-white rounded-[1.75rem] overflow-hidden shadow-xl shadow-indigo-100/50 border border-slate-200/60 hover:shadow-2xl hover:shadow-indigo-200/50 hover:-translate-y-1 transition-all duration-300 flex flex-col group h-full">
-      <div className="relative bg-slate-100 border-b border-slate-200/60 aspect-[1/1.24] overflow-hidden group-hover:bg-indigo-50/50 transition-colors cursor-crosshair">
+      <div className="relative bg-slate-100 border-b border-slate-200/60 aspect-[1/1.3] overflow-hidden group-hover:bg-indigo-50/50 transition-colors cursor-crosshair">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <ResumePreview
             data={dummyData}

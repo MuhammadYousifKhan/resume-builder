@@ -1,3 +1,4 @@
+import React, { useEffect, useRef, useState } from "react";
 import ModernTemplate from "../assets/templates/ModernTemplate";
 import MinimalImageTemplate from "../assets/templates/MinimalImageTemplate";
 import MinimalTemplate from "../assets/templates/MinimalTemplate";
@@ -9,6 +10,23 @@ import ModernProTemplate from "../assets/templates/ModernProTemplate";
 
 const ResumePreview = (props) => {
   const { data, template, accentColor, classes = "", thumbnail = false } = props;
+  const containerRef = useRef(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    if (!thumbnail || !containerRef.current) return;
+
+    const observer = new ResizeObserver((entries) => {
+      for (let entry of entries) {
+        // 8.5 inches = 816 pixels at 96 DPI
+        const newScale = entry.contentRect.width / 816;
+        setScale(newScale);
+      }
+    });
+
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, [thumbnail]);
 
   const renderTemplate = () => {
     switch (template) {
@@ -33,9 +51,10 @@ const ResumePreview = (props) => {
 
   return (
     <div
+      ref={thumbnail ? containerRef : null}
       className={
         thumbnail
-          ? "w-full h-full flex justify-center items-start bg-transparent"
+          ? "w-full h-full flex justify-center items-start bg-transparent overflow-hidden"
           : "w-full flex justify-center bg-slate-50/50 p-4 sm:p-6 lg:p-10"
       }
     >
@@ -43,10 +62,15 @@ const ResumePreview = (props) => {
         id="resume-preview"
         className={
           (thumbnail
-            ? "w-full bg-white overflow-hidden transition-all duration-300 print:shadow-none print:ring-0 print:border-none print:rounded-none print:m-0 print:p-0"
+            ? "shrink-0 bg-white overflow-hidden transition-all duration-300 origin-top print:shadow-none print:ring-0 print:border-none print:rounded-none print:m-0 print:p-0"
             : "w-full max-w-[8.5in] bg-white rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] ring-1 ring-slate-200/50 overflow-hidden transition-all duration-300 print:shadow-none print:ring-0 print:border-none print:rounded-none print:m-0 print:p-0") +
           " " +
           classes
+        }
+        style={
+          thumbnail
+            ? { width: "816px", minHeight: "1056px", transform: `scale(${scale})` }
+            : {}
         }
       >
         {renderTemplate()}

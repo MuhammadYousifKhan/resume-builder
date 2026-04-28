@@ -419,15 +419,15 @@ const Dashboard = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-5">
             {recommendedTemplates.map((template) => (
               <button
                 key={template.id}
                 onClick={() => navigate("/templates")}
                 className="rounded-[1.5rem] border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="mb-3 aspect-[1/1.2] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                  <div className="pointer-events-none scale-[0.22] origin-top-left w-[454.5%]">
+                <div className="mb-3 aspect-[1/1.3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 relative">
+                  <div className="absolute inset-0 pointer-events-none overflow-hidden">
                     <ResumePreview
                       data={previewData}
                       template={template.id}

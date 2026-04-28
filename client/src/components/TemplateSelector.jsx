@@ -79,8 +79,8 @@ const TemplateSelector = ({ selectedTemplate, onChange, selectedField }) => {
                 <div className="text-xs text-slate-500 italic mb-3 flex-grow">
                   {template.preview}
                 </div>
-                <div className="w-full aspect-[1/1.414] overflow-hidden relative border border-slate-200 rounded-xl shadow-sm mt-3 bg-white group-hover:border-indigo-300 transition-all">
-                  <div className="origin-top-left w-[400%] scale-[0.25] pointer-events-none p-6">
+                <div className="w-full aspect-[1/1.3] overflow-hidden relative border border-slate-200 rounded-xl shadow-sm mt-3 bg-white group-hover:border-indigo-300 transition-all">
+                  <div className="absolute inset-0 pointer-events-none overflow-hidden">
                     <ResumePreview
                       data={dummyData}
                       template={template.id}
