@@ -59,7 +59,7 @@ const ResumePreview = (props) => {
       }
     >
       <div
-        id="resume-preview"
+        id={!thumbnail ? "resume-preview" : undefined}
         className={
           (thumbnail
             ? "shrink-0 bg-white overflow-hidden transition-all duration-300 origin-top print:shadow-none print:ring-0 print:border-none print:rounded-none print:m-0 print:p-0"

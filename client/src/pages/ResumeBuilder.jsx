@@ -118,6 +118,8 @@ const ResumeBuilder = () => {
         return;
       }
 
+      const loadingToast = toast.loading("Preparing PDF download...");
+
       try {
         const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
           import("html2canvas"),
@@ -128,6 +130,28 @@ const ResumeBuilder = () => {
           scale: 2,
           useCORS: true,
           backgroundColor: "#ffffff",
+          onclone: (clonedDoc) => {
+            // Aggressive Fix for Tailwind v4:
+            // html2canvas crashes while parsing stylesheets containing oklch/oklab.
+            // We must sanitize the style tags themselves in the cloned document.
+            const styleTags = clonedDoc.getElementsByTagName("style");
+            for (let style of styleTags) {
+              if (style.innerHTML.includes("oklch") || style.innerHTML.includes("oklab")) {
+                // Regex to find and replace modern color functions with a safe fallback
+                style.innerHTML = style.innerHTML.replace(/oklch\([^)]+\)/g, "#111827");
+                style.innerHTML = style.innerHTML.replace(/oklab\([^)]+\)/g, "#111827");
+              }
+            }
+
+            // Cleanup the container
+            const el = clonedDoc.getElementById("resume-preview");
+            if (el) {
+              el.style.boxShadow = "none";
+              el.style.border = "none";
+              el.style.borderRadius = "0";
+              el.style.width = "816px";
+            }
+          },
         });
 
         const imageData = canvas.toDataURL("image/png");
@@ -137,47 +161,16 @@ const ResumeBuilder = () => {
         const imageWidth = pageWidth;
         const imageHeight = (canvas.height * imageWidth) / canvas.width;
 
-        let heightLeft = imageHeight;
-        let position = 0;
+        pdf.addImage(imageData, "PNG", 0, 0, imageWidth, imageHeight, undefined, "FAST");
 
-        pdf.addImage(
-          imageData,
-          "PNG",
-          0,
-          position,
-          imageWidth,
-          imageHeight,
-          undefined,
-          "FAST"
-        );
-
-        heightLeft -= pageHeight;
-
-        while (heightLeft > 0) {
-          position = heightLeft - imageHeight;
-          pdf.addPage();
-          pdf.addImage(
-            imageData,
-            "PNG",
-            0,
-            position,
-            imageWidth,
-            imageHeight,
-            undefined,
-            "FAST"
-          );
-          heightLeft -= pageHeight;
-        }
-
-        const safeTitle = (resumeData.title || "resume")
-          .trim()
-          .replace(/[\\/:*?"<>|]+/g, "-");
-
-        pdf.save(`${safeTitle || "resume"}.pdf`);
-        toast.success("Resume downloaded successfully.");
+        const safeTitle = (resumeData.title || "resume").trim().replace(/[\\/:*?"<>|]+/g, "-");
+        pdf.save(`${safeTitle}.pdf`);
+        toast.success("Downloaded successfully!", { id: loadingToast });
       } catch (error) {
-        console.error("Error downloading resume:", error);
-        toast.error("Failed to download resume.");
+        console.error("PDF generation error:", error);
+        toast.error("Download failed. Opening high-quality Print view instead...", { id: loadingToast });
+        // Fallback to high-quality print if html2canvas still fails
+        setTimeout(() => window.print(), 1000);
       }
     };
 

@@ -12,6 +12,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import api from "../configs/api.js";
@@ -116,41 +117,49 @@ const Dashboard = () => {
 
   const uploadResume = async (e) => {
     e.preventDefault();
+    if (!resume) {
+      toast.error("Please select a PDF file first.");
+      return;
+    }
+
+    const loadingToast = toast.loading("Processing your resume...");
     setIsLoading(true);
 
     try {
-      if (!resume) {
-        toast.error("Please select a PDF file before uploading.");
-        setIsLoading(false);
-        return;
-      }
-
+      console.log("Starting PDF text extraction...");
       const resumeText = await pdfToText(resume);
 
       if (!resumeText || !resumeText.trim()) {
-        toast.error(
-          "Could not extract text from this PDF. Please upload a text-based PDF (not a scanned image)."
-        );
+        toast.error("Could not extract text. Try a different PDF.", { id: loadingToast });
         setIsLoading(false);
         return;
       }
+
+      console.log("Text extracted, sending to AI for parsing...");
+      toast.loading("AI is parsing your experience...", { id: loadingToast });
 
       const { data } = await api.post(
         "/api/ai/upload-resume",
         { title, resumeText },
         { headers: { Authorization: token } }
       );
+
+      console.log("AI parsing successful:", data);
+      toast.success("Resume imported successfully!", { id: loadingToast });
+      
       setTitle("");
       setResume(null);
       setShowUploadResume(false);
       navigate(`/app/builder/${data.resumeId}`);
     } catch (error) {
+      console.error("Upload error details:", error);
       const message =
         error?.response?.data?.message ||
-        "Upload failed. Try a smaller text-based PDF or try again in a moment.";
-      toast.error(message);
+        "Upload failed. The PDF might be too complex or the AI is busy. Please try again.";
+      toast.error(message, { id: loadingToast });
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   const editTitle = async (e) => {
@@ -166,8 +175,8 @@ const Dashboard = () => {
           }
         );
         setAllResumes(
-          allResumes.filter((resume) =>
-            resume._id !== editResumeId ? { ...resume, title } : resume
+          allResumes.map((resume) =>
+            resume._id === editResumeId ? { ...resume, title } : resume
           )
         );
         loadAllResumes();
@@ -517,17 +526,17 @@ const Dashboard = () => {
           </div>
         )}
 
-        {showCreteResume && (
+        {showCreteResume && createPortal(
           <form
             onSubmit={createResume}
             onClick={() => setShowCreteResume(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-10 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm bg-opacity-50 z-50 flex items-center justify-center p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
               className="relative bg-white/95 backdrop-blur-xl border shadow-xl shadow-indigo-100/50 border-white/50 rounded-2xl w-full max-w-sm p-6 max-h-[90vh] overflow-y-auto"
             >
-              <h2 className="text-xl font-bold mb-4">Create a Resume</h2>
+              <h2 className="text-xl font-bold mb-4 text-slate-900">Create a Resume</h2>
               <input
                 onChange={(e) => setTitle(e.target.value)}
                 value={title}
@@ -537,31 +546,33 @@ const Dashboard = () => {
                 required
               />
 
-              <button className="w-full py-2 bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-200 rounded-xl py-2.5 font-medium hover:opacity-90 active:scale-[0.98] hover:bg-indigo-700 transition-colors">
+              <button className="w-full py-2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-200 rounded-xl py-2.5 font-medium hover:opacity-90 active:scale-[0.98] transition-colors">
                 Create Resume
               </button>
               <XIcon
                 className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
                 onClick={() => {
                   setShowCreteResume(false);
+                  setIsLoading(false);
                   setTitle("");
                 }}
               />
             </div>
-          </form>
+          </form>,
+          document.body
         )}
 
-        {showUploadResume && (
+        {showUploadResume && createPortal(
           <form
             onSubmit={uploadResume}
             onClick={() => setShowUploadResume(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-10 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm bg-opacity-50 z-50 flex items-center justify-center p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
               className="relative bg-white/95 backdrop-blur-xl border shadow-xl shadow-indigo-100/50 border-white/50 rounded-2xl w-full max-w-sm p-6 max-h-[90vh] overflow-y-auto"
             >
-              <h2 className="text-xl font-bold mb-4">Upload Resume</h2>
+              <h2 className="text-xl font-bold mb-4 text-slate-900">Upload Resume</h2>
               <input
                 onChange={(e) => setTitle(e.target.value)}
                 value={title}
@@ -582,7 +593,7 @@ const Dashboard = () => {
                   "
                   >
                     {resume ? (
-                      <p className="text-indigo-700">{resume.name}</p>
+                      <p className="text-indigo-700 font-medium">{resume.name}</p>
                     ) : (
                       <>
                         <UploadCloud className="size-14 stroke-1" />
@@ -603,7 +614,7 @@ const Dashboard = () => {
 
               <button
                 disabled={isLoading}
-                className="w-full py-2 bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-200 rounded-xl py-2.5 font-medium hover:opacity-90 active:scale-[0.98] hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2"
+                className="w-full py-2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-200 rounded-xl py-2.5 font-medium hover:opacity-90 active:scale-[0.98] transition-colors flex items-center justify-center gap-2"
               >
                 {isLoading && (
                   <LoaderCircleIcon className="animate-spin size-4 text-white" />
@@ -614,24 +625,26 @@ const Dashboard = () => {
                 className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
                 onClick={() => {
                   setShowUploadResume(false);
+                  setIsLoading(false);
                   setTitle("");
                 }}
               />
             </div>
-          </form>
+          </form>,
+          document.body
         )}
 
-        {editResumeId && (
+        {editResumeId && createPortal(
           <form
             onSubmit={editTitle}
             onClick={() => setEditResumeId("")}
-            className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-10 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm bg-opacity-50 z-50 flex items-center justify-center p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
               className="relative bg-white/95 backdrop-blur-xl border shadow-xl shadow-indigo-100/50 border-white/50 rounded-2xl w-full max-w-sm p-6 max-h-[90vh] overflow-y-auto"
             >
-              <h2 className="text-xl font-bold mb-4">Edit Resume Title</h2>
+              <h2 className="text-xl font-bold mb-4 text-slate-900">Edit Resume Title</h2>
               <input
                 onChange={(e) => setTitle(e.target.value)}
                 value={title}
@@ -641,7 +654,7 @@ const Dashboard = () => {
                 required
               />
 
-              <button className="w-full py-2 bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-200 rounded-xl py-2.5 font-medium hover:opacity-90 active:scale-[0.98] hover:bg-indigo-700 transition-colors">
+              <button className="w-full py-2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-200 rounded-xl py-2.5 font-medium hover:opacity-90 active:scale-[0.98] transition-colors">
                 Update
               </button>
               <XIcon
@@ -652,7 +665,8 @@ const Dashboard = () => {
                 }}
               />
             </div>
-          </form>
+          </form>,
+          document.body
         )}
       </div>
     </div>
