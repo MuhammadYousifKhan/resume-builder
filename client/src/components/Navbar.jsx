@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { X, Leaf } from 'lucide-react';
 import { logout, updateUser } from '../app/features/authSlice';
 import api from '../configs/api';
 import toast from 'react-hot-toast';
@@ -82,10 +82,10 @@ const Navbar = () => {
     <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/60">
       <nav className="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <Link to="/" className="flex items-center gap-2 transition-transform hover:scale-[1.02]">
-          <div className="size-9 bg-gradient-to-br from-indigo-600 to-violet-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/20">
-            <span className="text-white font-bold text-xl">R</span>
+          <div className="size-9 bg-gradient-to-br from-teal-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-600/20">
+            <Leaf className="text-white size-5" strokeWidth={2.5} />
           </div>
-          <span className="text-xl font-bold text-slate-900 tracking-tight">ResumeAI</span>
+          <span className="text-xl font-bold text-slate-900 tracking-tight">CareerMint</span>
         </Link>
         <div className="hidden md:flex items-center gap-2">
           <Link to="/" className={navLinkClass(isHome)}>

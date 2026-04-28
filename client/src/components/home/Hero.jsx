@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
+import { Leaf } from "lucide-react";
 
 const Hero = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -24,10 +25,10 @@ const Hero = () => {
         {/* Navbar */}
         <nav className="fixed top-0 left-0 right-0 z-[70] flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm font-medium bg-white/80 backdrop-blur-md border-b border-slate-200/70">
           <Link to="/" className="flex items-center gap-2">
-            <div className="size-8 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/30">
-              <span className="text-white font-bold text-lg">R</span>
+            <div className="size-8 bg-gradient-to-br from-teal-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-600/30">
+              <Leaf strokeWidth={2.5} className="text-white size-4" />
             </div>
-            <span className="text-lg font-bold text-slate-900 tracking-tight">ResumeAI</span>
+            <span className="text-lg font-bold text-slate-900 tracking-tight">CareerMint</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-8 text-slate-600">
